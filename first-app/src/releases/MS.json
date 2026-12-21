@@ -1,0 +1,33 @@
+{
+  "simulated": true,
+  "family": "MS",
+  "version": "17.3.5",
+  "date": "2026-08-12",
+  "announcementStatus": "Release candidate",
+  "availability": "Unknown",
+  "verifiedAt": "2026-08-13T14:30:00Z",
+  "fixes": [
+    {
+      "id": "SIM-MS-102",
+      "text": "Restored PoE counters after a switch stack reboot.",
+      "affectedVersions": [
+        "17.3.4"
+      ]
+    }
+  ],
+  "features": [
+    "Added notifications for power budget thresholds."
+  ],
+  "issues": [
+    {
+      "id": "SIM-MS-202",
+      "text": "Stack members may report duplicate port events.",
+      "affectedVersions": [
+        "17.3.5"
+      ]
+    }
+  ],
+  "security": [
+    "Restricted diagnostic exports to authorized operators."
+  ]
+}

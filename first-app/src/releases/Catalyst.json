@@ -1,0 +1,33 @@
+{
+  "simulated": true,
+  "family": "Catalyst",
+  "version": "17.15.6",
+  "date": "2026-06-12",
+  "announcementStatus": "Stable",
+  "availability": "Unknown",
+  "verifiedAt": "2026-06-13T14:30:00Z",
+  "fixes": [
+    {
+      "id": "SIM-CATALYST-104",
+      "text": "Corrected VLAN labels after a trunk configuration change.",
+      "affectedVersions": [
+        "17.15.5"
+      ]
+    }
+  ],
+  "features": [
+    "Added optical transceiver temperature alerts."
+  ],
+  "issues": [
+    {
+      "id": "SIM-CATALYST-204",
+      "text": "Interface descriptions may refresh slowly after failover.",
+      "affectedVersions": [
+        "17.15.6"
+      ]
+    }
+  ],
+  "security": [
+    "Improved certificate checks for telemetry connections."
+  ]
+}

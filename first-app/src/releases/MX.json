@@ -1,0 +1,33 @@
+{
+  "simulated": true,
+  "family": "MX",
+  "version": "19.4.2",
+  "date": "2026-09-12",
+  "announcementStatus": "Stable",
+  "availability": "Unknown",
+  "verifiedAt": "2026-09-13T14:30:00Z",
+  "fixes": [
+    {
+      "id": "SIM-MX-101",
+      "text": "Corrected stale AutoVPN routes after WAN failover.",
+      "affectedVersions": [
+        "19.4.1"
+      ]
+    }
+  ],
+  "features": [
+    "Added per-uplink latency history."
+  ],
+  "issues": [
+    {
+      "id": "SIM-MX-201",
+      "text": "Tunnel charts can lag after a gateway restart.",
+      "affectedVersions": [
+        "19.4.2"
+      ]
+    }
+  ],
+  "security": [
+    "Improved validation of imported VPN profiles."
+  ]
+}

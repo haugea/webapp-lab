@@ -1,0 +1,33 @@
+{
+  "simulated": true,
+  "family": "MR",
+  "version": "31.8.1",
+  "date": "2026-07-12",
+  "announcementStatus": "Beta",
+  "availability": "Unknown",
+  "verifiedAt": "2026-07-13T14:30:00Z",
+  "fixes": [
+    {
+      "id": "SIM-MR-103",
+      "text": "Resolved delayed DHCP forwarding during roaming.",
+      "affectedVersions": [
+        "31.8.0"
+      ]
+    }
+  ],
+  "features": [
+    "Added channel utilization breakdowns by radio."
+  ],
+  "issues": [
+    {
+      "id": "SIM-MR-203",
+      "text": "Guest SSID statistics may reset after a channel change.",
+      "affectedVersions": [
+        "31.8.1"
+      ]
+    }
+  ],
+  "security": [
+    "Removed client identifiers from shared debug reports."
+  ]
+}
