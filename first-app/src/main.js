@@ -1,3 +1,5 @@
+import { mountClients } from "./client-ui.js"
+import { mountHistory } from "./change-ui.js"
 import { mountFirmware } from "./firmware-ui.js"
 import { mountMonitoring } from "./monitoring-ui.js"
 import { mountVlsm } from "./vlsm-ui.js"
@@ -5,6 +7,8 @@ import './style.css'
 import { calculate } from './subnet.js'
 
 const paths = {
+  search:"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6", Wired:"M3 4h18v15h-6v3H9v-3H3zM7 8v3m5-3v3m5-3v3", Wireless:"M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20h.1",client:"M2 4h20v13H2zM12 17v4m-5 0h10",
+  history: "M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2",
   pulse: "M2 12h5l3-9 4 18 3-9h5",
   book: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
@@ -17,6 +21,7 @@ const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${pat
 const $ = selector => document.querySelector(selector)
 $('#app').innerHTML = `
 <header><nav><strong><img src="/favicon.svg" alt="">SubnetKit</strong>
+<div id="globalClients"></div>
 <button id="guide">${icon('book')} CIDR guide</button></nav></header>
 <main>
 <div role="tablist" aria-label="Network tools">
@@ -24,6 +29,8 @@ $('#app').innerHTML = `
 <button role="tab" id="multiple" aria-controls="vlsm" aria-selected="false" tabindex="-1">${icon("layers")} VLSM calculator</button>
 <button role="tab" id="monitor" aria-controls="monitoring" aria-selected="false" tabindex="-1">${icon("pulse")} Meraki Monitoring</button>
 <button role="tab" id="changes" aria-controls="firmware" aria-selected="false" tabindex="-1">${icon("book")} Meraki Firmware Changelog</button>
+<button role="tab" id="historyTab" aria-controls="historyPanel" aria-selected="false" tabindex="-1">${icon("history")} Change History</button>
+<button role="tab" id="clientTab" aria-controls="clients" aria-selected="false" tabindex="-1">${icon("search")} Client Lookup</button>
 </div>
 <div id="subnet" role="tabpanel" aria-labelledby="single">
 <h1>IPv4 Subnet Calculator</h1>
@@ -50,6 +57,8 @@ $('#app').innerHTML = `
 <div id="vlsm" role="tabpanel" aria-labelledby="multiple" hidden></div>
 <div id="monitoring" role="tabpanel" aria-labelledby="monitor" hidden></div>
 <div id="firmware" role="tabpanel" aria-labelledby="changes" hidden></div>
+<div id="historyPanel" role="tabpanel" aria-labelledby="historyTab" hidden></div>
+<div id="clients" role="tabpanel" aria-labelledby="clientTab" hidden></div>
 <div role="status" id="status"></div>
 </main>
 <dialog aria-labelledby="title"><h2 id="title">CIDR guide</h2>
@@ -156,3 +165,5 @@ tabs.forEach((tab, index) => {
     tabs[next].click()
   }
 })
+mountHistory($("#historyPanel"), $("#recentChanges"), $("#historyTab"), icon)
+mountClients(icon)

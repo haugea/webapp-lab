@@ -41,6 +41,7 @@ export function mountMonitoring(panel, icon) {
           <button id="prev">Previous</button><button id="next">Next</button>
         </div>
       </section>
+      <section id="recentChanges"></section>
     </div>`
 
   let devices = []
@@ -78,6 +79,13 @@ export function mountMonitoring(panel, icon) {
       for (const key of Object.keys(columns)) {
         const cell = row.insertCell()
         cell.textContent = device[key]
+        if (key === "site" || (key === "name" && device.type !== "MX")) {
+          const link = document.createElement("button")
+          link.textContent = device[key]
+          link.title = "View clients at " + device[key]
+          link.dataset.clientFilter = key === "site" ? "networkName" : "recentDeviceName"
+          cell.replaceChildren(link)
+        }
         if (key === 'status') cell.dataset.state = device.status
       }
     }
